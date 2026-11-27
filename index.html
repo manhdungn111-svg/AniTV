@@ -204,17 +204,37 @@ body{padding-bottom:104px}
 .sheet b{display:block;text-align:center;padding:2px 0 8px}
 .sheet button{display:block;width:100%;padding:15px;border-radius:18px;border:0;background:rgba(255,255,255,.1);margin-top:8px;font-size:16px;cursor:pointer}
 .sheet button:first-of-type{background:rgba(244,117,33,.85);color:#160b02;font-weight:700}
+
+/* poster nhỏ, kích thước bằng nhau */
+.pc{flex:0 0 clamp(104px,29vw,148px);width:clamp(104px,29vw,148px)}
+.pc .im{position:relative;width:100%;aspect-ratio:2/3;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06)}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pc .tt{font-size:14px;margin:8px 2px 1px}
+.pc .sb{font-size:12px;margin:0 2px}
+.mo{font-size:12px;padding:4px 0 4px 6px}
+.bd{left:6px;top:6px;font-size:9px;padding:1px 6px}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.grid .pc{width:auto;flex:none}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.pc{flex-basis:148px;width:148px}.grid .pc{width:auto}}
+
+/* thanh tab: chỉ biểu tượng, nhỏ gọn */
+.tb{max-width:300px;padding:3px;border-radius:26px;bottom:calc(8px + env(safe-area-inset-bottom))}
+.tb a{padding:9px 0;border-radius:22px}
+.tb svg{width:21px;height:21px}
+.avs{width:21px;height:21px;font-size:11px}
+.ind{top:3px;bottom:3px;border-radius:22px}
+body{padding-bottom:84px}
 </style>
 </head>
 <body>
 <div class="hd" id="hd"><span class="lg" id="hl" onclick="tab('home')" aria-label="AniTV"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span><span class="ht" id="ht2"></span><span class="sp"></span><button class="ib" id="hs" onclick="tab('search')" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></div>
 <div id="app"></div>
 <nav class="tb" id="tbar"><i class="ind" id="ind"></i>
-  <a data-t="home" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg><span>Trang chủ</span></a>
-  <a data-t="lists" onclick="tab('lists')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Danh sách</span></a>
-  <a data-t="browse" onclick="tab('browse')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Duyệt</span></a>
-  <a data-t="search" onclick="tab('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Tìm kiếm</span></a>
-  <a data-t="me" onclick="tab('me')"><b class="avs" id="avs">K</b><span>Tài khoản</span></a>
+  <a data-t="home" aria-label="Trang chủ" onclick="tab('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></a>
+  <a data-t="lists" aria-label="Danh sách" onclick="tab('lists')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></a>
+  <a data-t="browse" aria-label="Duyệt" onclick="tab('browse')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></a>
+  <a data-t="search" aria-label="Tìm kiếm" onclick="tab('search')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+  <a data-t="me" aria-label="Tài khoản" onclick="tab('me')"><b class="avs" id="avs">K</b></a>
 </nav>
 
 <div id="sh" onclick="if(event.target===this)closeSheet()"></div>
